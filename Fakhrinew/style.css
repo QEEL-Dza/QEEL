@@ -1,0 +1,394 @@
+/* ==========================================================
+   VARIABEL WARNA & TEMA PS5
+   ========================================================== */
+:root {
+    --bg-base: #060913;
+    --glass-bg: rgba(15, 23, 42, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --ps-blue: #0070d1;
+    --ps-glow: #38bdf8;
+    --gta-pink: #ff2a85;
+    --nba-orange: #f97316;
+    --fc-green: #10b981;
+}
+
+body.light-mode {
+    --bg-base: #e2e8f0;
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(15, 23, 42, 0.14);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================
+   1. PS5 BOOT-UP LOADING SCREEN
+   ========================================================== */
+.boot-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #0c1938 0%, #03050a 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.boot-overlay.fade-out { opacity: 0; visibility: hidden; }
+#boot-particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+.boot-content { position: relative; z-index: 2; text-align: center; padding: 20px; }
+
+.ps-symbols { display: flex; justify-content: center; gap: 22px; font-size: 2.2rem; margin-bottom: 16px; }
+.ps-symbols span { display: inline-block; animation: symbolFloat 1.5s ease-in-out infinite; }
+.sym-triangle { color: #34d399; animation-delay: 0s; }
+.sym-circle   { color: #f87171; animation-delay: 0.2s; }
+.sym-cross    { color: #60a5fa; animation-delay: 0.4s; }
+.sym-square   { color: #f472b6; animation-delay: 0.6s; }
+
+@keyframes symbolFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+    50% { transform: translateY(-12px) scale(1.2); opacity: 1; text-shadow: 0 0 15px currentColor; }
+}
+
+.boot-logo { font-size: 2.1rem; font-weight: 800; letter-spacing: 3px; color: #fff; }
+.boot-logo span { font-weight: 400; color: var(--ps-glow); }
+.boot-loader-bar { width: 250px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 10px; margin: 18px auto 10px; overflow: hidden; }
+.boot-loader-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--ps-blue), #38bdf8, #fbbf24); animation: loadProgress 2s ease-out forwards; }
+@keyframes loadProgress { to { width: 100%; } }
+.boot-status { color: #94a3b8; font-size: 0.88rem; }
+
+/* ==========================================================
+   2. DYNAMIC FULLSCREEN WALLPAPER
+   ========================================================== */
+.dynamic-bg-wrapper { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.bg-layer {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.8s ease, transform 5s ease;
+    background-image: url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=1600&q=80');
+}
+.bg-layer.active { opacity: 0.45; transform: scale(1); }
+body.light-mode .bg-layer.active { opacity: 0.16; }
+
+.bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6,9,19,0.72) 0%, rgba(6,9,19,0.6) 50%, rgba(6,9,19,0.95) 100%);
+}
+body.light-mode .bg-vignette {
+    background: linear-gradient(180deg, rgba(241,245,249,0.84) 0%, rgba(241,245,249,0.78) 50%, rgba(241,245,249,0.96) 100%);
+}
+#ambient-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ==========================================================
+   3. TOP BAR PS5
+   ========================================================== */
+.ps5-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4%;
+    backdrop-filter: blur(14px);
+    background: rgba(6, 9, 19, 0.55);
+    border-bottom: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+body.light-mode .ps5-topbar { background: rgba(255, 255, 255, 0.82); }
+
+.topbar-left { display: flex; gap: 16px; }
+.tab-item {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+.tab-item.active, .tab-item:hover { color: var(--text-primary); text-shadow: 0 0 10px rgba(255,255,255,0.6); }
+
+.topbar-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.25s;
+}
+.nav-link:hover, .nav-link.active {
+    background: #ffffff;
+    color: #060913;
+    box-shadow: 0 0 12px rgba(255,255,255,0.6);
+}
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.icon-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.user-pill { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
+.user-pill img { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #10b981; }
+.ps5-clock { font-weight: 600; font-size: 0.92rem; }
+
+/* ==========================================================
+   4. DERETAN IKON GAME PS5 (DOCK)
+   ========================================================== */
+.ps5-dock-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 4% 6px;
+}
+.ps5-tiles-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 8px 4px 12px;
+}
+.ps-tile {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.ps-tile:hover, .ps-tile.active {
+    width: 112px;
+    height: 104px;
+    min-width: 112px;
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+    transform: translateY(-3px);
+}
+.tile-icon { font-size: 1.7rem; font-weight: 800; }
+.gta-icon { color: #ff5ca1; font-size: 1.1rem; }
+.nba-icon { color: #fb923c; font-size: 1.2rem; }
+.fc-icon  { color: #34d399; font-size: 1.2rem; }
+.tile-label { font-size: 0.68rem; font-weight: 700; margin-top: 4px; opacity: 0; transition: 0.25s; text-align: center; }
+.ps-tile:hover .tile-label, .ps-tile.active .tile-label { opacity: 1; }
+
+/* ==========================================================
+   5. HUB STAGE (PANEL TUNGGAL BERGANTI SAAT GAME DIPILIH)
+   ========================================================== */
+.hub-stage {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px 4% 30px;
+}
+
+/* Hanya panel dengan class .active yang tampil */
+.game-panel {
+    display: none;
+    animation: panelEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.game-panel.active {
+    display: block;
+}
+
+@keyframes panelEnter {
+    from { opacity: 0; transform: translateY(18px) scale(0.99); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Panel 1: Home Hub */
+.hero-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding: 20px 0;
+    flex-wrap: wrap;
+}
+.hero-info { max-width: 650px; }
+.ps-status-tag { font-size: 0.78rem; font-weight: 800; color: var(--ps-glow); letter-spacing: 1px; }
+.hero-info h1 { font-size: 2.6rem; font-weight: 800; line-height: 1.15; margin: 8px 0; }
+.gradient-text {
+    background: linear-gradient(90deg, #38bdf8, #ff5ca1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hub-slogan { font-size: 1.1rem; font-weight: 600; color: #fbbf24; margin-bottom: 10px; }
+.hub-desc { color: var(--text-secondary); margin-bottom: 22px; }
+
+.hub-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.ps5-play-btn, .ps5-sec-btn {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.ps5-play-btn { background: #ffffff; color: #060913; box-shadow: 0 4px 18px rgba(255,255,255,0.35); }
+.ps5-play-btn:hover { background: var(--ps-glow); transform: scale(1.04); }
+.ps5-sec-btn { background: var(--glass-bg); color: var(--text-primary); border: 1px solid var(--glass-border); }
+.ps5-sec-btn:hover { border-color: #ffffff; }
+
+.contact-strip {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 14px 18px;
+    border-radius: 16px;
+}
+.mini-label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--ps-glow); margin-bottom: 8px; }
+.contact-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.c-pill {
+    text-decoration: none;
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.08);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: 0.25s;
+}
+.c-pill:hover { background: #ffffff; color: #060913; }
+
+.hub-profile-card { position: relative; animation: floatSlow 4s ease-in-out infinite; }
+.dualsense-frame {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, #0070d1, #38bdf8, #ff2a85);
+    box-shadow: 0 0 30px rgba(0, 112, 209, 0.6);
+}
+.dualsense-frame img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0f172a; }
+.profile-tag-float {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #34d399;
+    border: 1px solid #34d399;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+@keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Styling Umum Panel Game (GTA VI, NBA 2K27, FC 27) */
+.panel-header { margin-bottom: 20px; }
+.panel-header h2 { font-size: 1.8rem; font-weight: 800; }
+.panel-header p { color: var(--text-secondary); font-size: 0.92rem; }
+.sub-heading { font-size: 1.15rem; margin-bottom: 12px; color: var(--text-primary); }
+
+.mini-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 12px; margin-bottom: 6px; }
+.gta-accent { background: rgba(255, 42, 133, 0.22); color: #ff5ca1; border: 1px solid var(--gta-pink); }
+.nba-accent { background: rgba(249, 115, 22, 0.22); color: #fb923c; border: 1px solid var(--nba-orange); }
+.fc-accent  { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid var(--fc-green); }
+
+.ps-glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 20px;
+    transition: 0.3s;
+}
+.ps-glass-card:hover { border-color: #ffffff; transform: translateY(-3px); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+/* GTA VI Projects & Hobbies */
+.project-item { cursor: pointer; }
+.project-item img { width: 100%; height: 145px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.project-item p { color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px; }
+.chip { font-size: 0.72rem; font-weight: 700; background: rgba(255, 42, 133, 0.22); color: #ff5ca1; padding: 3px 10px; border-radius: 12px; }
+
+.hobby-mini { display: flex; align-items: center; gap: 14px; padding: 14px; }
+.hobby-mini img { width: 70px; height: 70px; border-radius: 12px; object-fit: cover; }
+.hobby-mini p { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
+
+/* NBA 2K27 About & Skills */
+.ps-data-list { list-style: none; margin-top: 10px; }
+.ps-data-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--glass-border); font-size: 0.9rem; }
+.ps-data-list li span { color: var(--text-secondary); }
+
+.skills-wrapper { display: grid; gap: 14px; }
+.skill-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; }
+.ovr-badge { color: #fb923c; }
+.ps-bar { width: 100%; height: 10px; background: rgba(255,255,255,0.12); border-radius: 10px; overflow: hidden; }
+.ps-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ps-blue), var(--nba-orange)); border-radius: 10px; }
+
+/* FC 27 Trophies, Education & Goals */
+.trophy-badge { display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; }
+.gold { background: rgba(250, 204, 21, 0.2); color: #facc15; }
+.silver { background: rgba(203, 213, 225, 0.2); color: #e2e8f0; }
+.platinum { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+
+.edu-node { border-left: 3px solid var(--fc-green); padding-left: 14px; margin-bottom: 14px; font-size: 0.9rem; }
+.edu-year { background: var(--fc-green); color: #052e16; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 10px; }
+.goals-list { list-style: none; font-size: 0.92rem; }
+.goals-list li { padding: 7px 0; border-bottom: 1px solid var(--glass-border); }
+
+/* Footer */
+.ps5-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 4%;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(6, 9, 19, 0.75);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Modal */
+.ps-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); justify-content: center; align-items: center; z-index: 3000; padding: 20px; }
+.ps-modal-box { background: #0f172a; color: #fff; border: 1px solid var(--ps-glow); border-radius: 18px; padding: 24px; max-width: 460px; width: 100%; position: relative; }
+.ps-modal-box h3 { margin: 8px 0 12px; }
+.ps-modal-box p { margin-bottom: 8px; color: #cbd5e1; font-size: 0.92rem; }
+.modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }

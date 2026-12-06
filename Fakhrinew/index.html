@@ -1,0 +1,359 @@
+<!DOCTYPE html> <!-- Standar dokumen HTML5 -->
+<html lang="id"> <!-- Bahasa Indonesia -->
+
+<head>
+    <meta charset="UTF-8"> <!-- Mendukung simbol & emoji -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsif di HP & Laptop -->
+    <title>Portofolio Fakhri Jain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================================
+         1. PS5 BOOT-UP LOADING SCREEN
+         ========================================================== -->
+    <div id="ps5-boot-screen" class="boot-overlay">
+        <canvas id="boot-particles"></canvas>
+        <div class="boot-content">
+            <div class="ps-symbols">
+                <span class="sym-triangle">△</span>
+                <span class="sym-circle">○</span>
+                <span class="sym-cross">✕</span>
+                <span class="sym-square">□</span>
+            </div>
+            <h1 class="boot-logo">PS5 <span>PORTFOLIO SYSTEM</span></h1>
+            <div class="boot-loader-bar"><div class="boot-loader-fill"></div></div>
+            <p class="boot-status" id="boot-status-text">Memuat Profil Pemain...</p>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         2. DYNAMIC FULLSCREEN WALLPAPER (Berubah sesuai game aktif)
+         ========================================================== -->
+    <div class="dynamic-bg-wrapper">
+        <div id="bg-layer-1" class="bg-layer active"></div>
+        <div id="bg-layer-2" class="bg-layer"></div>
+        <div class="bg-vignette"></div>
+        <canvas id="ambient-particles"></canvas>
+    </div>
+
+    <!-- ==========================================================
+         3. TOP BAR ALA PS5 DASHBOARD
+         ========================================================== -->
+    <header class="ps5-topbar">
+        <div class="topbar-left">
+            <button class="tab-item active" onclick="switchHub('hub-home')">Games</button>
+            <button class="tab-item" onclick="switchHub('hub-gta')">Media</button>
+        </div>
+
+        <!-- Navigasi Lengkap 9 Menu Tugas (Langsung lompat ke Game Hub terkait) -->
+        <nav class="topbar-nav">
+            <button class="nav-link active" onclick="switchHub('hub-home')">Home</button>
+            <button class="nav-link" onclick="switchHub('hub-nba')">About</button>
+            <button class="nav-link" onclick="switchHub('hub-nba')">Skills</button>
+            <button class="nav-link" onclick="switchHub('hub-gta')">Projects</button>
+            <button class="nav-link" onclick="switchHub('hub-fc')">Achievements</button>
+            <button class="nav-link" onclick="switchHub('hub-fc')">Education</button>
+            <button class="nav-link" onclick="switchHub('hub-gta')">Hobbies</button>
+            <button class="nav-link" onclick="switchHub('hub-fc')">Goals</button>
+            <button class="nav-link" onclick="switchHub('hub-home')">Contact</button>
+        </nav>
+
+        <div class="topbar-right">
+            <button id="theme-toggle" class="icon-btn" title="Ganti Tema Gelap/Terang">🌓</button>
+            <div class="user-pill">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=GamerPS5" alt="Avatar">
+                <span>Muhammad Fakhri Zain</span>
+            </div>
+            <span id="ps5-clock" class="ps5-clock">02:51 PM</span>
+        </div>
+    </header>
+
+    <!-- ==========================================================
+         4. DERETAN IKON GAME PS5 (Game Switcher Dock)
+         ========================================================== -->
+    <section class="ps5-dock-wrapper">
+        <div class="ps5-tiles-row">
+            <!-- Ikon 1: PS5 Home Hub -->
+            <div class="ps-tile active" data-target="hub-home"
+                 data-bg="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=1600&q=80"
+                 onclick="switchHub('hub-home')">
+                <div class="tile-icon">🎮</div>
+                <span class="tile-label">Home & Contact</span>
+            </div>
+
+            <!-- Ikon 2: GTA VI -->
+            <div class="ps-tile" data-target="hub-gta"
+                 data-bg="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1600&q=80"
+                 onclick="switchHub('hub-gta')">
+                <div class="tile-icon gta-icon">GTA VI</div>
+                <span class="tile-label">Projects & Hobbies</span>
+            </div>
+
+            <!-- Ikon 3: NBA 2K27 -->
+            <div class="ps-tile" data-target="hub-nba"
+                 data-bg="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=80"
+                 onclick="switchHub('hub-nba')">
+                <div class="tile-icon nba-icon">2K27</div>
+                <span class="tile-label">About & Skills</span>
+            </div>
+
+            <!-- Ikon 4: FC 27 -->
+            <div class="ps-tile" data-target="hub-fc"
+                 data-bg="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80"
+                 onclick="switchHub('hub-fc')">
+                <div class="tile-icon fc-icon">FC 27</div>
+                <span class="tile-label">Career & Trophies</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         5. KONTEN PER GAME (HANYA MUNCUL SESUAI GAME YANG DIPILIH)
+         ========================================================== -->
+    <main class="hub-stage">
+
+        <!-- ======================================================
+             PANEL 1: HOME HUB (1. Home / Beranda + 9. Contact Me)
+             ====================================================== -->
+        <section id="hub-home" class="game-panel active">
+            <div class="hero-split">
+                <div class="hero-info">
+                    <span class="ps-status-tag">PS5 SYSTEM HUB • WELCOME SCREEN</span>
+                    <h1>Halo, Saya <span class="gradient-text">Muhammad Fakhri Zain</span></h1>
+                    <p class="hub-slogan">"Level Up Every Day: Bermimpi Besar, Berkarya Tanpa Batas."</p>
+                    <p class="hub-desc">
+                        Selamat datang di portofolio digital bertema PlayStation 5. Klik ikon game di atas (<strong>GTA VI</strong>, <strong>NBA 2K27</strong>, atau <strong>FC 27</strong>) untuk membuka halaman khusus masing-masing tema!
+                    </p>
+
+                    <!-- Tombol Navigasi ke Tema Game -->
+                    <div class="hub-actions">
+                        <button class="ps5-play-btn" onclick="switchHub('hub-gta')">🌴 Buka GTA VI (Karya)</button>
+                        <button class="ps5-sec-btn" onclick="switchHub('hub-nba')">🏀 Buka NBA 2K27 (Profil)</button>
+                    </div>
+
+                    <!-- 9. CONTACT ME (Terintegrasi rapi di Home Hub) -->
+                    <div class="contact-strip">
+                        <span class="mini-label">✉️ CONTACT ME / HUBUNGI SAYA:</span>
+                        <div class="contact-pills">
+                            <a href="mailto:muhammad.fakhri70495@smp.belajar.id" class="c-pill">📧 muhammad.fakhri70495@smp.belajar.id</a>
+                            <!-- <a href="https://github.com/" target="_blank" class="c-pill">💻 GitHub Portofolio</a> -->
+                            <a href="https://instagram.com/@fakhrizn_07" target="_blank" class="c-pill">📸 @fakhrizn_07</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto Profil -->
+                <div class="hub-profile-card">
+                    <div class="dualsense-frame">
+                        <!-- Ganti src dengan foto dirimu sendiri -->
+                        <img src="foto/KyrieIrving.webp" alt="Foto Profil">
+                    </div>
+                    <div class="profile-tag-float">ONLINE • IX UMAR</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================
+             PANEL 2: GTA VI EDITION (4. Projects + 7. Hobbies)
+             ====================================================== -->
+        <section id="hub-gta" class="game-panel">
+            <div class="panel-header">
+                <span class="mini-tag gta-accent">🌴 GRAND THEFT AUTO VI • VICE CITY EDITION</span>
+                <h2>🎨 My Projects & 🎮 My Hobbies</h2>
+                <p>Koleksi hasil karya kreatif (klik kartu karya untuk detail) serta hobi favorit saya.</p>
+            </div>
+
+            <!-- 4. MY PROJECTS -->
+            <h3 class="sub-heading">📌 Hasil Karya Saya (My Projects)</h3>
+            <div class="grid-3">
+                <article class="ps-glass-card project-item" onclick="openProjectModal('Poster Turnamen E-Sports', 'Desain poster bertema neon Vice City untuk lomba antar kelas di sekolah.', 'Melatih pemilihan palet warna kontras dan tata letak tipografi.', 'Canva & Adobe Photoshop')">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Poster">
+                    <h4>Poster Turnamen E-Sports</h4>
+                    <p>Desain grafis bertema neon modern untuk acara sekolah.</p>
+                    <span class="chip">Canva • Photoshop</span>
+                </article>
+
+                <article class="ps-glass-card project-item" onclick="openProjectModal('Website Portofolio PS5 Hub', 'Website portofolio pribadi interaktif dengan antarmuka PlayStation 5.', 'Memenuhi tugas sekolah sekaligus menampilkan identitas digital.', 'HTML5, CSS3, JavaScript')">
+                    <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&q=80" alt="Website PS5">
+                    <h4>Website Portofolio PS5</h4>
+                    <p>Web portofolio interaktif dengan galeri game & animasi.</p>
+                    <span class="chip">HTML • CSS • JS</span>
+                </article>
+
+                <article class="ps-glass-card project-item" onclick="openProjectModal('Video Highlight Pertandingan', 'Video kompilasi momen terbaik pertandingan olahraga sekolah.', 'Mendokumentasikan semangat sportivitas tim sekolah.', 'CapCut & Premiere Pro')">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Video">
+                    <h4>Video Highlight Olahraga</h4>
+                    <p>Editing video dinamis dengan transisi dan musik latar.</p>
+                    <span class="chip">CapCut • Video Editing</span>
+                </article>
+            </div>
+
+            <!-- 7. MY HOBBIES -->
+            <h3 class="sub-heading" style="margin-top: 28px;">🕹️ Minat & Hobi Saya (My Hobbies)</h3>
+            <div class="grid-3">
+                <div class="ps-glass-card hobby-mini">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80" alt="Gaming">
+                    <div>
+                        <h4>Gaming (PS5 & Sports)</h4>
+                        <p>Menikmati cerita open-world GTA serta strategi tim di NBA 2K dan FC.</p>
+                    </div>
+                </div>
+                <div class="ps-glass-card hobby-mini">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=80" alt="Coding">
+                    <div>
+                        <h4>Coding & Desain UI</h4>
+                        <p>Bereksperimen membuat tampilan website dan ilustrasi digital.</p>
+                    </div>
+                </div>
+                <div class="ps-glass-card hobby-mini">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=500&q=80" alt="Basket">
+                    <div>
+                        <h4>Basket & Sepak Bola</h4>
+                        <p>Berolahraga untuk menjaga kebugaran dan kekompakan tim.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================
+             PANEL 3: NBA 2K27 EDITION (2. About Me + 3. My Skills)
+             ====================================================== -->
+        <section id="hub-nba" class="game-panel">
+            <div class="panel-header">
+                <span class="mini-tag nba-accent">🏀 NBA 2K27 • MYPLAYER BIO & ATTRIBUTES</span>
+                <h2>👤 About Me & 💡 My Skills</h2>
+                <p>Kartu identitas pemain dan indikator kemampuan digital saya.</p>
+            </div>
+
+            <div class="grid-2">
+                <!-- 2. ABOUT ME -->
+                <div class="ps-glass-card">
+                    <h3>🪪 Kartu Identitas Pemain (About Me)</h3>
+                    <ul class="ps-data-list">
+                        <li><span>Nama Lengkap</span><strong>Muhammad Kakhri Zain</strong></li>
+                        <li><span>Nama Panggilan</span><strong>Fakhri</strong></li>
+                        <li><span>Kelas</span><strong>IX UMAR</strong></li>
+                        <li><span>Sekolah</span><strong>SMPIT As-Syifa Boarding School</strong></li>
+                        <li><span>Cita-cita</span><strong>Engineeer</strong></li>
+                    </ul>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: var(--text-secondary);">
+                        Saya adalah pelajar yang menyukai teknologi, desain visual, dan olahraga. Saya suka hal-hal yang menantang kreativitas serta kerja sama tim yang solid.
+                    </p>
+                </div>
+
+                <!-- 3. MY SKILLS -->
+                <div class="ps-glass-card">
+                    <h3>📊 Attribute Ratings (My Skills)</h3>
+                    <div class="skills-wrapper" style="margin-top: 14px;">
+                        <div class="skill-row">
+                            <div class="skill-header"><span>Basketball</span><span class="ovr-badge">101%</span></div>
+                            <div class="ps-bar"><div class="ps-bar-fill" style="width: 101%;"></div></div>
+                        </div>
+                         <div class="skill-row">
+                            <div class="skill-header"><span>Editing Foto & Video</span><span class="ovr-badge">85%</span></div>
+                            <div class="ps-bar"><div class="ps-bar-fill" style="width: 85%;"></div></div>
+                        </div>
+                         <div class="skill-row">
+                            <div class="skill-header"><span>Desain Grafis (Canva / Photoshop)</span><span class="ovr-badge">76%</span></div>
+                            <div class="ps-bar"><div class="ps-bar-fill" style="width: 76%;"></div></div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-header"><span>Pemrograman Web (HTML, CSS, JS)</span><span class="ovr-badge">75%</span></div>
+                            <div class="ps-bar"><div class="ps-bar-fill" style="width: 75%;"></div></div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-header"><span>Kerja Sama Tim & Public Speaking</span><span class="ovr-badge">70%</span></div>
+                            <div class="ps-bar"><div class="ps-bar-fill" style="width: 70%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================
+             PANEL 4: FC 27 EDITION (5. Achievements + 6. Education + 8. Goals)
+             ====================================================== -->
+        <section id="hub-fc" class="game-panel">
+            <div class="panel-header">
+                <span class="mini-tag fc-accent">⚽ EA SPORTS FC 27 • CAREER & TROPHY CABINET</span>
+                <h2>🏆 Achievements, 📚 Education & 🚀 Goals</h2>
+                <p>Catatan prestasi, perjalanan pendidikan, dan target masa depan saya.</p>
+            </div>
+
+            <!-- 5. MY ACHIEVEMENTS -->
+            <div class="grid-3" style="margin-bottom: 22px;">
+                <div class="ps-glass-card">
+                    <span class="trophy-badge gold">🏆 GOLD TROPHY</span>
+                    <h4>NBA Finals MVP</h4>
+                    <p>Meraih penghargaan MVP saat Menang melawan San Antonio Spurs Musim Kemarin.</p>
+                </div>
+                <div class="ps-glass-card">
+                    <span class="trophy-badge silver">🥈 SILVER TROPHY</span>
+                    <h4>Sertifikat Dasar Web</h4>
+                    <p>Menyelesaikan pelatihan dasar pembuatan website HTML & CSS.</p>
+                </div>
+                <div class="ps-glass-card">
+                    <span class="trophy-badge platinum">💎 PLATINUM PROGRESS</span>
+                    <h4>Pencapaian Belajar</h4>
+                    <p>Berhasil membuat website portofolio interaktif secara mandiri.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- 6. MY EDUCATION -->
+                <div class="ps-glass-card">
+                    <h3>📚 Riwayat Pendidikan (Education)</h3>
+                    <div class="edu-timeline" style="margin-top: 12px;">
+                        <div class="edu-node">
+                            <span class="edu-year">Sekarang</span>
+                            <h4>SMPIT As-Syifa Boarding School</h4>
+                            <p><strong>Minat:</strong> Informatika, Desain Grafis, Bahasa Inggris, Dan Basketball. Berkesan saat membuat proyek web pertama.</p>
+                        </div>
+                        <!-- <div class="edu-node">
+                            <span class="edu-year">Sebelumnya</span>
+                            <h4>[Nama SMP Sebelumnya]</h4>
+                            <p>Lulus dengan baik dan mulai mendalami dunia komputer serta olahraga.</p>
+                        </div> -->
+                    </div>
+                </div>
+
+                <!-- 8. MY GOALS -->
+                <div class="ps-glass-card">
+                    <h3>🚀 Cita-Cita & Target Masa Depan (Goals)</h3>
+                    <ul class="goals-list" style="margin-top: 12px;">
+                        <li><strong>🎯 Cita-Cita:</strong> Menjadi <em>Software Engineer</em> atau <em>UI/UX Designer</em> profesional.</li>
+                        <li><strong>💻 Skill Target:</strong> Menguasai JavaScript lanjutan, aplikasi mobile, dan animasi web.</li>
+                        <li><strong>🎓 Pendidikan:</strong> Lulus dengan nilai terbaik dan masuk jurusan Teknik Informatika.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================
+         10. FOOTER / BAGIAN BAWAH WEBSITE
+         ========================================================== -->
+    <footer class="ps5-footer">
+        <span>Asbosch • Semangat Berkarya & Terus Belajar</span>
+        <span>© 2026 Personal Portfolio | Created by Fakhri</span>
+    </footer>
+
+    <!-- Modal Pop-up Detail Karya -->
+    <div id="project-modal" class="ps-modal">
+        <div class="ps-modal-box">
+            <button class="modal-close" onclick="closeProjectModal()">✕</button>
+            <span class="mini-tag gta-accent">GTA VI • PROJECT DETAILS</span>
+            <h3 id="m-title">Judul Karya</h3>
+            <p><strong>Deskripsi:</strong> <span id="m-desc"></span></p>
+            <p><strong>Tujuan Pembuatan:</strong> <span id="m-goal"></span></p>
+            <p><strong>Aplikasi / Teknologi:</strong> <span id="m-tech"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
